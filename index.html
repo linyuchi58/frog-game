@@ -803,7 +803,7 @@
                         <label>🏷️ 單元名稱: <input type="text" id="set-title" placeholder="請輸入單元名稱（必填）" value="時間乘除換算" style="width:140px;"></label>
                         <label>⏳ 時間(秒): <input type="number" id="set-time" value="90" style="width:65px;"></label>
                         <label>🌊 水流速度(1-10): <input type="number" id="set-speed" value="5" style="width:55px;"></label>
-                        <label>🌟 初始魔法(0-2): <input type="number" id="set-magic" value="1" min="0" max="2" style="width:55px;"></label>
+                        <details class="adv-set" style="display:inline-block; vertical-align:middle;"><summary style="cursor:pointer; font-weight:900; color:#64748b; font-size:13px;">⚙️ 進階設定</summary><label title="🌟 魔法：震碎最多 3 塊錯誤木板，溪流減速 4 秒（最多 2 個）">🎁 開場送道具: <input type="number" id="set-magic" value="0" min="0" max="2" style="width:55px;"> 個 <span style="font-size:12px; color:#64748b; font-weight:normal;">（🌟 魔法：震碎最多 3 塊錯誤木板，溪流減速 4 秒（最多 2 個）；預設 0＝不送）</span></label></details>
                         <label><input type="checkbox" id="set-pause" style="width:auto;"> 允許暫停</label>
                         <label title="街機風效果音＋背景節奏音樂；關掉就是原本的柔和音效"><input type="checkbox" id="set-lively" checked> 🎉 熱鬧音效（含背景音樂）</label>
                         <label><input type="checkbox" id="set-voice" checked> 🔊 語音播報（只念題目）</label>
@@ -1015,7 +1015,7 @@
         function getDefaultParams() {
             return {
                 title: "時間乘除換算",
-                time: 90, speed: 5, allowPause: false, enableVoice: true, magicInit: 1,
+                time: 90, speed: 5, allowPause: false, enableVoice: true, magicInit: 0,
                 tasks: [
                     { task: "等於 3分鐘", correct: ["180秒", "1分鐘+120秒", "60秒×3", "360秒÷2"], wrong: ["150秒", "200秒", "4分鐘", "60秒×2"] },
                     { task: "等於 2日", correct: ["48小時", "1日24小時", "24小時×2", "96小時÷2"], wrong: ["24小時", "36小時", "40小時", "1日12小時"] },
@@ -1049,7 +1049,7 @@
             })).filter(q => q.task && q.correct.length && q.wrong.length);
             if (!merged.tasks.length && !raw._blankNew) merged.tasks = def.tasks;   // 新代碼的後台：保持空白
             delete merged._blankNew;
-            if (merged.magicInit === undefined) merged.magicInit = merged.nitroInit !== undefined ? merged.nitroInit : 1;
+            if (merged.magicInit === undefined) merged.magicInit = merged.nitroInit !== undefined ? merged.nitroInit : 0;
             return merged;
         }
 
@@ -1557,7 +1557,7 @@
             document.getElementById('set-title').value = params.title || "";
             document.getElementById('set-time').value = params.time;
             document.getElementById('set-speed').value = params.speed;
-            document.getElementById('set-magic').value = Math.min(2, params.magicInit !== undefined ? params.magicInit : 1);
+            document.getElementById('set-magic').value = Math.min(2, params.magicInit !== undefined ? params.magicInit : 0);
             document.getElementById('set-pause').checked = !!params.allowPause;
             document.getElementById('set-voice').checked = params.enableVoice !== false;
             document.getElementById('set-lively').checked = params.lively !== false;
@@ -4052,7 +4052,7 @@
             combo = 0; maxCombo = 0;
             taskBag = [];
             drawNextTaskIndex(true);
-            magicCount = Math.min(MAX_MAGIC_STOCK, params.magicInit !== undefined ? Number(params.magicInit) : 1);
+            magicCount = Math.min(MAX_MAGIC_STOCK, params.magicInit !== undefined ? Number(params.magicInit) : 0);
             magicProgress = 0; purifyGlowTimer = 0; magicCooldownTimer = 0; stunTimer = 0; screenShake = 0;
             currentFrogTierIdx = 0;
             wrongLogList = [];
